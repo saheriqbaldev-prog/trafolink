@@ -1,25 +1,50 @@
 {
   "expo": {
-    "name": "trafolink-app",
-    "slug": "trafolink-app",
+    "name": "Trafo Link",
+    "slug": "trafolink",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "pk.trafolink.app"
     },
     "android": {
+      "package": "pk.trafolink.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundImage": "./assets/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "Trafo Link (Pvt) Ltd",
+      "themeColor": "#117586",
+      "backgroundColor": "#ffffff"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-image",
+      "expo-web-browser",
+      "expo-asset"
+    ],
+    "scheme": "trafolink",
+    "description": "Trafo Link (Pvt) Ltd - Committed to Engineering Excellence",
+    "experiments": {
+      "baseUrl": "/trafolink-app"
     }
   }
 }
