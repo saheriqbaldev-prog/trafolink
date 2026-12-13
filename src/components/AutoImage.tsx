@@ -18,10 +18,12 @@ export function AutoImage({
   source,
   style,
   contentFit = 'contain',
+  accessibilityLabel,
 }: {
   source: number;
   style?: StyleProp<ImageStyle>;
   contentFit?: ImageContentFit;
+  accessibilityLabel?: string;
 }) {
   const [ratio, setRatio] = useState(() => initialRatio(source));
   return (
@@ -29,6 +31,7 @@ export function AutoImage({
       source={source}
       style={[{ width: '100%', aspectRatio: ratio ?? 1.5 }, style]}
       contentFit={contentFit}
+      accessibilityLabel={accessibilityLabel}
       transition={250}
       onLoad={(e) => {
         const { width, height } = e.source;

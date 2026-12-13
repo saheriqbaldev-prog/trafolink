@@ -23,7 +23,10 @@
       "favicon": "./assets/favicon.png",
       "name": "Trafo Link (Pvt) Ltd",
       "themeColor": "#117586",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#ffffff",
+      "output": "static",
+      "shortName": "Trafo Link",
+      "description": "Transformer & switchgear manufacturer in Lahore, Pakistan"
     },
     "plugins": [
       "expo-router",
@@ -44,7 +47,7 @@
     "scheme": "trafolink",
     "description": "Trafo Link (Pvt) Ltd - Committed to Engineering Excellence",
     "experiments": {
-      "baseUrl": "/trafolink-app"
+      "baseUrl": "/trafolink"
     }
   }
 }

@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { go } from '@/components/Navbar';
 import { images } from '@/data/catalog';
 import { company, telUrl } from '@/data/company';
+import { Container, useLayout } from '@/lib/layout';
 import { openMap, openUrl } from '@/lib/links';
 import { colors, type } from '@/theme';
 
@@ -22,29 +23,33 @@ const USEFUL: { label: string; href: Href }[] = [
 ];
 
 export function Footer() {
+  const { isLg, isMd } = useLayout();
+  // 4 columns on laptops, 2 on tablets, stacked on phones (website: col-lg-3 col-md-6)
+  const col = { width: isLg ? '22%' : isMd ? '46%' : '100%' } as const;
   return (
     <View>
       <View style={styles.footer}>
-        <View style={styles.col}>
+        <Container style={[styles.footerInner, isMd && styles.footerRow]}>
+        <View style={col}>
           <Image source={images.footerLogo} style={styles.logo} contentFit="contain" />
           <Text style={[type.p, { color: colors.white, marginTop: 16 }]}>{company.footerText}</Text>
         </View>
 
-        <View style={styles.col}>
+        <View style={col}>
           <Text style={styles.heading}>Quick Links</Text>
           {QUICK.map((l) => (
             <FooterLink key={l.label} label={l.label} onPress={() => go(l.href)} />
           ))}
         </View>
 
-        <View style={styles.col}>
+        <View style={col}>
           <Text style={styles.heading}>Useful Links</Text>
           {USEFUL.map((l) => (
             <FooterLink key={l.label} label={l.label} onPress={() => go(l.href)} />
           ))}
         </View>
 
-        <View style={styles.col}>
+        <View style={col}>
           <Text style={styles.heading}>Pakistan Office</Text>
           <Info icon="map-marker" text={company.pakistanAddress} onPress={() => openMap(company.pakistanAddress)} />
           {company.phones.map((p) => (
@@ -67,6 +72,7 @@ export function Footer() {
             })}
           </View>
         </View>
+        </Container>
       </View>
 
       <View style={styles.copyright}>
@@ -113,13 +119,9 @@ function Info({
 }
 
 const styles = StyleSheet.create({
-  footer: {
-    backgroundColor: colors.dark,
-    paddingHorizontal: 24,
-    paddingVertical: 64,
-    gap: 40,
-  },
-  col: {},
+  footer: { backgroundColor: colors.dark, paddingVertical: 64 },
+  footerInner: { paddingHorizontal: 24, gap: 40 },
+  footerRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 40 },
   logo: { width: 186, height: 70 },
   heading: {
     ...type.h5,

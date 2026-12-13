@@ -1,0 +1,86 @@
+{
+  "/": {
+    "title": "Trafo Link (Pvt) Ltd | Transformer & Switchgear Manufacturer in Lahore, Pakistan",
+    "description": "WAPDA approved manufacturer of distribution & power transformers (5 kVA–8000 kVA), MV/LV switchgear, packaged substations, solar skids, BESS and EV chargers since 2003."
+  },
+  "/about": {
+    "title": "About Us",
+    "description": "Established in 2003 in Lahore, Trafo Link (Pvt) Ltd manufactures 5 kVA to 8000 kVA distribution and power transformers, furnace transformers and custom-designed units."
+  },
+  "/products": {
+    "title": "Products & Services",
+    "description": "Power and distribution transformers, MV and LV switchgear, packaged substations, solar skids, battery energy storage, EV chargers and engineering services."
+  },
+  "/business-units": {
+    "title": "Company Business Units",
+    "description": "Trafo Link group units: Power SAOC, Technology Solutions, Transformer Oman SAOC, Engineering Services Division and the Technology Center (R&D and design)."
+  },
+  "/clients": {
+    "title": "Our Clients",
+    "description": "Trafo Link supplies transformers and switchgear to 149+ clients across Pakistan, including utilities, cement, textile, food, oil & gas and industrial companies."
+  },
+  "/presence": {
+    "title": "Our Presence",
+    "description": "Trafo Link products across renewables, power generation, transmission and distribution, serving residential, commercial, industrial and oil & gas sectors."
+  },
+  "/contact": {
+    "title": "Contact Us",
+    "description": "Contact Trafo Link (Pvt) Ltd: info@trafolink.pk, +92 341 4022260, +92 321 4002734. Kahna Kacha Rd, Industrial Area, Lahore. Oman office in Muscat."
+  },
+  "/products/high-voltage-transformers-upto-500mva-400kv-class": {
+    "title": "High Voltage Transformers up to 500MVA, 400kV Class",
+    "description": "Engineered for Grid Reliability. Built for Performance. Custom-built transformers for grid-level transmission and high-load industrial systems."
+  },
+  "/products/distribution-and-mediumpower-transformers": {
+    "title": "Distribution and MediumPower Transformers",
+    "description": "Reliable Power. Unmatched Performance. Reliable and efficient transformers for safe voltage distribution up to 25MVA and 33kV"
+  },
+  "/products/medium-voltage-switchgears": {
+    "title": "Medium Voltage Switchgears",
+    "description": "Precision Control. Reliable Protection. Engineered switchgear systems for secure control and protection in 3.3kV to 36kV networks."
+  },
+  "/products/low-voltage-switchgears": {
+    "title": "Low Voltage Switchgear",
+    "description": "Smart Control. Complete Safety. Compact, customizable switchgear solutions for safe power management below 1000V."
+  },
+  "/products/packaged-substations": {
+    "title": "Packaged Substations",
+    "description": "Compact Power. Complete Control. All-in-one compact substations combining transformer, switchgear, and control systems in a single enclosure."
+  },
+  "/products/solar-skids-plug-play": {
+    "title": "Solar Skids / Plug & Play Solutions",
+    "description": "Simplifying Solar Integration. Maximizing Efficiency. Pre-wired, ready-to-install solar power solutions designed for fast and flexible deployment."
+  },
+  "/products/battery-energy-storage-system": {
+    "title": "Battery Energy Storage System (BESS)",
+    "description": "Power When You Need It Most. Scalable energy storage units offering backup, load shifting, and grid stability."
+  },
+  "/products/ev-chargers": {
+    "title": "EV Chargers",
+    "description": "Powering the Future of Mobility. Smart, fast, and user-friendly charging solutions for electric vehicles across residential and commercial use."
+  },
+  "/products/engineering-service-division": {
+    "title": "Engineering Service Division",
+    "description": "Excellence in Engineering. Innovative Solutions. Complete engineering services for power system design, installation, maintenance, and optimization."
+  },
+  "/business-units/power-saoc": {
+    "title": "Group of Trafo Link pvt Ltd Power SAOC",
+    "description": "Trusted Technology Partner in Power Transformation 7500 MVA Annual Capacity, Power Transformers up to 500 MVA, 400kV Class, Shunt Reactors, GIS up to 132 kV…"
+  },
+  "/business-units/technology-solutions": {
+    "title": "Group of Trafo Link pvt Ltd Technology Solutions",
+    "description": "Empowering Progress Through Proven Innovation Low and Medium Switchgears, Package Substations and Tailor-made solutions."
+  },
+  "/business-units/transformer-oman-saoc": {
+    "title": "Group of Trafo Link pvt Ltd Transformer Oman SAOC",
+    "description": "Regional Excellence in Power Transformation 5000 MVA Annual Capacity, Transformers for various, applications up to 10 MVA 33kV class, Inverter duty…"
+  },
+  "/business-units/engineering-services-division": {
+    "title": "Engineering Services Division",
+    "description": "Powering Projects with Precision and Expertise Field & Factory Repair, 24/7 Condition Assessment, Standby Support, Maintenance & AMC"
+  },
+  "/business-units/technology-center": {
+    "title": "Technology Center",
+    "description": "Innovation at the Core of Power Solutions Established: 2012, R&D and Design center"
+  }
+}

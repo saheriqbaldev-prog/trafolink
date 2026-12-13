@@ -6,11 +6,14 @@ import { Button } from '@/components/Button';
 import { PageHeader } from '@/components/PageHeader';
 import { Screen } from '@/components/Screen';
 import { DarkSection } from '@/components/Sections';
+import { Seo } from '@/components/Seo';
 import { company, telUrl } from '@/data/company';
+import { useLayout } from '@/lib/layout';
 import { openMap, openUrl } from '@/lib/links';
 import { colors, fonts, type } from '@/theme';
 
 export default function Contact() {
+  const { isLg } = useLayout();
   const [form, setForm] = useState({ name: '', email: '', mobile: '', subject: '', message: '' });
   const [error, setError] = useState('');
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
@@ -38,10 +41,13 @@ export default function Contact() {
 
   return (
     <Screen>
+      <Seo path="/contact" />
       <PageHeader title="Contact" />
       <View style={{ paddingTop: 16, paddingBottom: 112 }}>
         <DarkSection>
-          <Text style={[type.display6, { color: colors.white, marginBottom: 24 }]}>
+          <View style={isLg ? styles.row : null}>
+          <View style={isLg ? { flex: 1, paddingRight: 48, paddingBottom: 48 } : null}>
+          <Text style={[type.display6, { color: colors.white, marginBottom: 24 }, isLg && { fontSize: 36, lineHeight: 44 }]}>
             Have Any Query? Feel Free To Contact Us
           </Text>
 
@@ -66,9 +72,10 @@ export default function Contact() {
           <InfoRow icon={<Feather name="phone" size={22} color={colors.dark} />} title="Call Us">
             <Link text={company.omanPhone.replace(/\s/g, '')} onPress={() => openUrl(telUrl(company.omanPhone))} />
           </InfoRow>
+          </View>
 
           {/* White form card that overlaps the bottom of the dark section (mb-n5) */}
-          <View style={styles.formCard}>
+          <View style={[styles.formCard, isLg && styles.formCardLg]}>
             <Text style={[type.h2, { textTransform: 'uppercase', marginBottom: 24 }]}>Contact Us</Text>
             <FloatingInput label="Your Name" value={form.name} onChangeText={set('name')} autoComplete="name" />
             <FloatingInput
@@ -90,6 +97,7 @@ export default function Contact() {
             <FloatingInput label="Message" value={form.message} onChangeText={set('message')} multiline />
             {error ? <Text style={styles.error}>{error}</Text> : null}
             <Button label="Submit Now" big onPress={submit} />
+          </View>
           </View>
         </DarkSection>
       </View>
@@ -165,7 +173,9 @@ const styles = StyleSheet.create({
   infoRow: { flexDirection: 'row', alignItems: 'flex-start' },
   iconBox: { width: 48, height: 48, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
   hr: { height: 1, backgroundColor: 'rgba(255,255,255,0.25)', marginVertical: 16 },
+  row: { flexDirection: 'row', alignItems: 'flex-start' },
   formCard: { backgroundColor: colors.white, padding: 24, marginTop: 48, marginBottom: -96 },
+  formCardLg: { flex: 1, padding: 48, marginTop: 0 },
   field: { height: 58, backgroundColor: colors.light, marginBottom: 16 },
   floatLabel: {
     position: 'absolute',

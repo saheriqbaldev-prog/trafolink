@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
+import { markAppStarted } from '@/lib/layout';
 import { colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -29,7 +30,10 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
+    if (loaded || error) {
+      SplashScreen.hideAsync();
+      markAppStarted();
+    }
   }, [loaded, error]);
 
   if (!loaded && !error) {

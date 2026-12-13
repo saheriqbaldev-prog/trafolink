@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/Button';
 import { images } from '@/data/catalog';
 import { company, telUrl } from '@/data/company';
+import { Container, useLayout } from '@/lib/layout';
 import { openProfile, openUrl } from '@/lib/links';
 import { colors, fonts } from '@/theme';
 
@@ -28,9 +29,12 @@ export function go(href: Href) {
   else router.navigate(href);
 }
 
+const SOCIAL = ['facebook', 'twitter', 'linkedin'] as const;
+
 export function Navbar() {
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
+  const { isLg } = useLayout();
   const [open, setOpen] = useState(false);
   const navigation = useNavigation();
   const route = useRoute();
@@ -46,6 +50,54 @@ export function Navbar() {
     else if (item.href && pathname !== item.match) go(item.href);
   };
 
+  const logo = (
+    <Pressable
+      style={isLg ? styles.brandLg : styles.brand}
+      onPress={() => {
+        setOpen(false);
+        if (pathname !== '/') go('/');
+      }}
+      accessibilityRole="link"
+      accessibilityLabel="Trafo Link home"
+    >
+      <Image source={images.logo} style={isLg ? styles.logoLg : styles.logo} contentFit="contain" />
+    </Pressable>
+  );
+
+  /* ---------- Laptop / desktop: teal top bar + one-line menu, exactly like the website ---------- */
+  if (isLg) {
+    return (
+      <View style={[styles.header, { paddingTop: insets.top }]}>
+        <View style={{ backgroundColor: colors.primary }}>
+          <Container style={styles.topbarLg}>
+            <TopbarItem icon="map-marker" text={company.pakistanAddress} />
+            <TopbarItem icon="envelope" text={company.email} onPress={() => openUrl('mailto:' + company.email)} />
+            {company.phones.map((p) => (
+              <TopbarItem key={p} icon="phone" text={p} onPress={() => openUrl(telUrl(p))} />
+            ))}
+            <View style={{ flexDirection: 'row', gap: 8, marginLeft: 16 }}>
+              {SOCIAL.map((s) => (
+                <Pressable key={s} style={styles.socialBtn} onPress={() => openUrl(company.social[s])}>
+                  <FontAwesome name={s} size={14} color={colors.primary} />
+                </Pressable>
+              ))}
+            </View>
+          </Container>
+        </View>
+        <Container style={styles.rowLg}>
+          {logo}
+          <View style={styles.linksLg}>
+            {NAV.map((item) => (
+              <DesktopLink key={item.label} label={item.label} active={isActive(item)} onPress={() => choose(item)} />
+            ))}
+          </View>
+          <Button label="Contact Us" onPress={() => choose({ label: 'Contact', href: '/contact', match: '/contact' })} />
+        </Container>
+      </View>
+    );
+  }
+
+  /* ---------- Phone: logo + hamburger, menu opens over the page ---------- */
   const bar = (
     <View style={styles.row}>
       {canGoBack && !open ? (
@@ -53,16 +105,7 @@ export function Navbar() {
           <Feather name="chevron-left" size={26} color={colors.dark} />
         </Pressable>
       ) : null}
-      <Pressable
-        style={styles.brand}
-        onPress={() => {
-          setOpen(false);
-          if (pathname !== '/') go('/');
-        }}
-        accessibilityLabel="Trafo Link home"
-      >
-        <Image source={images.logo} style={styles.logo} contentFit="contain" />
-      </Pressable>
+      {logo}
       <Pressable
         style={styles.toggler}
         onPress={() => setOpen((o) => !o)}
@@ -93,12 +136,7 @@ export function Navbar() {
               {NAV.map((item) => (
                 <Pressable key={item.label} onPress={() => choose(item)} style={styles.link}>
                   {({ pressed }) => (
-                    <Text
-                      style={[
-                        styles.linkText,
-                        (isActive(item) || pressed) && { color: colors.primary },
-                      ]}
-                    >
+                    <Text style={[styles.linkText, (isActive(item) || pressed) && { color: colors.primary }]}>
                       {item.label}
                     </Text>
                   )}
@@ -118,7 +156,7 @@ export function Navbar() {
                 <TopbarLine key={p} icon="phone" text={p} onPress={() => openUrl(telUrl(p))} />
               ))}
               <View style={styles.social}>
-                {(['facebook', 'twitter', 'linkedin'] as const).map((s) => (
+                {SOCIAL.map((s) => (
                   <Pressable key={s} style={styles.socialBtn} onPress={() => openUrl(company.social[s])}>
                     <FontAwesome name={s} size={14} color={colors.primary} />
                   </Pressable>
@@ -132,21 +170,38 @@ export function Navbar() {
   );
 }
 
-function TopbarLine({
-  icon,
-  text,
-  onPress,
-}: {
-  icon: 'map-marker' | 'envelope' | 'phone';
-  text: string;
-  onPress?: () => void;
-}) {
+function DesktopLink({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <Pressable
+      onPress={onPress}
+      onHoverIn={() => setHover(true)}
+      onHoverOut={() => setHover(false)}
+      accessibilityRole="link"
+    >
+      <Text style={[styles.linkText, styles.linkTextLg, (active || hover) && { color: colors.primary }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+type TopIcon = 'map-marker' | 'envelope' | 'phone';
+
+function TopbarLine({ icon, text, onPress }: { icon: TopIcon; text: string; onPress?: () => void }) {
   return (
     <Pressable onPress={onPress} style={styles.topLine} disabled={!onPress}>
       <View style={{ width: 28 }}>
         <FontAwesome name={icon} size={14} color={colors.white} />
       </View>
       <Text style={styles.topText}>{text}</Text>
+    </Pressable>
+  );
+}
+
+function TopbarItem({ icon, text, onPress }: { icon: TopIcon; text: string; onPress?: () => void }) {
+  return (
+    <Pressable onPress={onPress} disabled={!onPress} style={styles.topItem}>
+      <FontAwesome name={icon} size={13} color={colors.white} style={{ marginRight: 12 }} />
+      <Text style={styles.topTextLg} numberOfLines={1}>{text}</Text>
     </Pressable>
   );
 }
@@ -167,6 +222,14 @@ const styles = StyleSheet.create({
   back: { paddingRight: 6, paddingVertical: 6 },
   brand: { flex: 1, height: '100%', justifyContent: 'center' },
   logo: { width: '100%', maxWidth: 260, height: 52 },
+  brandLg: { justifyContent: 'center', marginRight: 24 },
+  logoLg: { width: 300, height: 65 },
+  rowLg: { flexDirection: 'row', alignItems: 'center', minHeight: 80 },
+  linksLg: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', marginRight: 16 },
+  linkTextLg: { marginLeft: 28, paddingVertical: 28 },
+  topbarLg: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', paddingVertical: 12 },
+  topItem: { flexDirection: 'row', alignItems: 'center', marginLeft: 24, flexShrink: 0 },
+  topTextLg: { fontFamily: fonts.body, fontSize: 13, color: colors.white },
   toggler: {
     width: 54,
     height: 40,

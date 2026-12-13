@@ -18,15 +18,23 @@ Web preview: `npx expo start --web`
 
 ## Live web version
 
-https://saheriqbaldev-prog.github.io/trafolink-app/
+https://saheriqbaldev-prog.github.io/trafolink/
 
-It is hosted on GitHub Pages from the `gh-pages` branch. To publish your latest changes:
+It is a static website (one pre-rendered HTML page per screen) hosted on GitHub Pages from the `gh-pages` branch. It uses the website's desktop layout on laptops (top bar, one-line menu, 4-column grids, 4-column footer) and the phone layout on small screens. To publish your latest changes:
 
 ```
 npm run deploy
 ```
 
-This builds the web app into `dist/`, prepares it for GitHub Pages (`scripts/prepare-pages.js`) and pushes it to the `gh-pages` branch. The page carries a `noindex` tag so it does not compete with trafolink.pk in Google; remove that line in `scripts/prepare-pages.js` if the app should be found in search.
+This exports the site to `dist/`, runs `scripts/prepare-pages.js` and pushes `dist/` to the `gh-pages` branch (`scripts/deploy-pages.js`).
+
+### SEO
+
+- Every page gets its own title, description, canonical link and Open Graph / Twitter tags (for link previews on WhatsApp, Facebook and LinkedIn) from `src/data/seo.json`.
+- `sitemap.xml` lists every page; submit it in Google Search Console.
+- The home page carries Organization structured data (name, logo, address, phones) in `src/app/+html.tsx`.
+- The share preview image is `public/og-image.jpg` (1200x630).
+- If the site moves to its own domain, change `SITE_URL` in `src/data/site.ts` and `experiments.baseUrl` in `app.json`.
 
 ## Build an installable APK / store build
 

@@ -1,41 +1,40 @@
 import { Image } from 'expo-image';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { PageHeader } from '@/components/PageHeader';
 import { Screen } from '@/components/Screen';
+import { Seo } from '@/components/Seo';
 import { clientLogos } from '@/data/clients';
+import { Container, Grid, useLayout } from '@/lib/layout';
 
 // All 149 client logos from trafolink.pk/our-clients, as thumbnails in a grid
 export default function Clients() {
-  const { width } = useWindowDimensions();
-  const cols = width >= 700 ? 4 : 3;
-  const gap = 12;
-  const size = (width - 24 - gap * (cols - 1)) / cols;
+  const { isLg, isMd } = useLayout();
+  const cols = isLg ? 6 : isMd ? 4 : 3;
   return (
     <Screen>
+      <Seo path="/clients" />
       <PageHeader title="Our Clients" />
-      <View style={styles.grid}>
-        {clientLogos.map((src, i) => (
-          <View key={i} style={[styles.thumb, { width: size, height: size }]}>
-            <Image source={src} style={{ flex: 1 }} contentFit="contain" transition={200} />
-          </View>
-        ))}
-      </View>
+      <Container style={{ paddingTop: 16, paddingBottom: 64 }}>
+        <Grid
+          items={clientLogos}
+          cols={cols}
+          gap={12}
+          render={(src) => (
+            <View style={styles.thumb}>
+              <Image source={src} style={{ flex: 1 }} contentFit="contain" transition={200} accessibilityLabel="Client logo" />
+            </View>
+          )}
+        />
+      </Container>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-    paddingHorizontal: 12,
-    paddingTop: 16,
-    paddingBottom: 64,
-  },
   // Bootstrap .img-thumbnail
   thumb: {
+    aspectRatio: 1,
     padding: 4,
     backgroundColor: '#fff',
     borderWidth: 1,

@@ -2,34 +2,39 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Href, router } from 'expo-router';
 import { ReactNode, useEffect, useState } from 'react';
-import {
-  Animated,
-  Easing,
-  Pressable,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AutoImage } from '@/components/AutoImage';
 import { applications, CardItem, images } from '@/data/catalog';
 import { company } from '@/data/company';
+import { Container, Grid, useLayout } from '@/lib/layout';
 import { colors, fonts, space, type } from '@/theme';
 
 /* ---------- Section title: "display-6 text-uppercase" centred ---------- */
 export function SectionTitle({ children, light }: { children: string; light?: boolean }) {
+  const { isLg } = useLayout();
   return (
-    <Text style={[type.display6, styles.sectionTitle, light && { color: colors.white }]}>{children}</Text>
+    <Text
+      role="heading"
+      aria-level={2}
+      style={[
+        type.display6,
+        styles.sectionTitle,
+        isLg && { fontSize: 40, lineHeight: 48 },
+        light && { color: colors.white },
+      ]}
+    >
+      {children}
+    </Text>
   );
 }
 
 /* ---------- Home hero slider (2 banners, 5s auto-play, round arrows) ---------- */
 export function HeroSlider() {
-  const { width } = useWindowDimensions();
+  const { width, isLg } = useLayout();
   const height = (width * 761) / 1600;
   const [index, setIndex] = useState(0);
-  const fade = useState(() => new Animated.Value(1))[0];
+  const [fade] = useState(() => new Animated.Value(1));
   const slides = images.slides;
 
   const show = (i: number) => {
@@ -44,16 +49,22 @@ export function HeroSlider() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index]);
 
+  const arrow = isLg ? { width: 45, height: 45, borderRadius: 23, marginTop: -22 } : null;
   return (
-    <View style={{ width, height, overflow: 'hidden' }}>
+    <View style={{ width: '100%', height, overflow: 'hidden' }}>
       <Animated.View style={{ flex: 1, opacity: fade }}>
-        <Image source={slides[index]} style={{ width, height }} contentFit="cover" />
+        <Image
+          source={slides[index]}
+          style={{ width: '100%', height: '100%' }}
+          contentFit="cover"
+          accessibilityLabel="Trafo Link (Pvt) Ltd - Manufacturer of distribution and power transformers, MV/LV switchgear"
+        />
       </Animated.View>
-      <Pressable style={[styles.arrow, { left: 15 }]} onPress={() => show(index - 1)} accessibilityLabel="Previous slide">
-        <Text style={styles.arrowText}>❮</Text>
+      <Pressable style={[styles.arrow, arrow, { left: 15 }]} onPress={() => show(index - 1)} accessibilityLabel="Previous slide">
+        <Text style={[styles.arrowText, isLg && { fontSize: 20 }]}>❮</Text>
       </Pressable>
-      <Pressable style={[styles.arrow, { right: 15 }]} onPress={() => show(index + 1)} accessibilityLabel="Next slide">
-        <Text style={styles.arrowText}>❯</Text>
+      <Pressable style={[styles.arrow, arrow, { right: 15 }]} onPress={() => show(index + 1)} accessibilityLabel="Next slide">
+        <Text style={[styles.arrowText, isLg && { fontSize: 20 }]}>❯</Text>
       </Pressable>
     </View>
   );
@@ -61,34 +72,42 @@ export function HeroSlider() {
 
 /* ---------- "+22 Years / Global Pakistani Company / features" card ---------- */
 export function Highlights() {
+  const { isMd } = useLayout();
   return (
-    <View style={styles.hlWrap}>
-      <View style={styles.hlCard}>
+    <Container style={{ marginVertical: 48 }}>
+      <View style={[styles.hlCard, isMd && { padding: 40 }]}>
         <AutoImage source={images.highlightsBanner} style={{ marginBottom: 48 }} />
 
-        <View style={styles.hlCenter}>
-          <View style={styles.circle}>
-            <Text style={styles.circleText}>+22 Years</Text>
+        <View style={isMd ? styles.hlRow : null}>
+          <View style={[styles.hlCenter, isMd && styles.hlCol]}>
+            <View style={styles.circle}>
+              <Text style={styles.circleText}>+22 Years</Text>
+            </View>
+            <Text style={styles.infoText}>
+              Of Excellence{'\n'}in Delivering <Text style={styles.highlight}>T&D Products</Text>
+            </Text>
           </View>
-          <Text style={styles.infoText}>
-            Of Excellence{'\n'}in Delivering <Text style={styles.highlight}>T&D Products</Text>
-          </Text>
-        </View>
 
-        <View style={[styles.hlCenter, styles.hlDivider]}>
-          <Image source={images.globe} style={{ width: 150, height: 150 }} contentFit="contain" />
-          <Text style={[styles.infoText, { marginTop: 16 }]}>
-            Global <Text style={styles.highlight}>Pakistani</Text> Company
-          </Text>
-        </View>
+          <View style={[styles.hlCenter, isMd ? [styles.hlCol, styles.hlDividerV] : styles.hlDivider]}>
+            <Image
+              source={images.globe}
+              style={{ width: 150, height: 150 }}
+              contentFit="contain"
+              accessibilityLabel="Globe showing Pakistan"
+            />
+            <Text style={[styles.infoText, { marginTop: 16 }]}>
+              Global <Text style={styles.highlight}>Pakistani</Text> Company
+            </Text>
+          </View>
 
-        <View style={{ alignSelf: 'center' }}>
-          <Feature icon={images.oneStop} label="One Stop Solution" text="for T&D Equipment" />
-          <Feature icon={images.reliable} label="Reliable" text="Products" />
-          <Feature icon={images.installations} label="+100,000" text="Installations" last />
+          <View style={[{ alignSelf: 'center' }, isMd && styles.hlCol, isMd && { alignItems: 'flex-start', paddingLeft: 24 }]}>
+            <Feature icon={images.oneStop} label="One Stop Solution" text="for T&D Equipment" />
+            <Feature icon={images.reliable} label="Reliable" text="Products" />
+            <Feature icon={images.installations} label="+100,000" text="Installations" last />
+          </View>
         </View>
       </View>
-    </View>
+    </Container>
   );
 }
 
@@ -114,7 +133,8 @@ export function AboutBlock({
   title: string;
   paragraphs: string[];
 }) {
-  const bob = useState(() => new Animated.Value(0))[0];
+  const { isLg } = useLayout();
+  const [bob] = useState(() => new Animated.Value(0));
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([
@@ -127,15 +147,22 @@ export function AboutBlock({
   }, [bob]);
   const translateY = bob.interpolate({ inputRange: [0, 1], outputRange: [-25, -45] });
 
+  const display = isLg ? { fontSize: 40, lineHeight: 48 } : null;
   return (
-    <View style={[styles.section, { paddingBottom: 48 }]}>
-      <View style={styles.aboutImg}>
+    <Container style={[{ paddingTop: space.section, paddingBottom: 48 }, isLg && styles.aboutRow]}>
+      <View style={[styles.aboutImg, isLg && { flex: 1 }]}>
         <Animated.View style={[styles.frame, { transform: [{ translateY }] }]} />
         <AutoImage source={images.about} />
       </View>
-      <View style={{ marginTop: 48 }}>
-        {kicker ? <Text style={[type.display6, { marginBottom: 24 }]}>{kicker}</Text> : null}
-        <Text style={[kicker ? type.h1 : type.display6, { marginBottom: kicker ? 8 : 24 }]}>{title}</Text>
+      <View style={isLg ? { flex: 1, marginTop: 45 } : { marginTop: 48 }}>
+        {kicker ? <Text style={[type.display6, display, { marginBottom: 24 }]}>{kicker}</Text> : null}
+        <Text
+          role="heading"
+          aria-level={2}
+          style={[kicker ? type.h1 : [type.display6, display], { marginBottom: kicker ? 8 : 24 }]}
+        >
+          {title}
+        </Text>
         {paragraphs.map((p, i) => (
           <Text key={i} style={[type.p, { marginBottom: 16 }]}>
             {p}
@@ -150,7 +177,7 @@ export function AboutBlock({
           </View>
         </View>
       </View>
-    </View>
+    </Container>
   );
 }
 
@@ -165,11 +192,11 @@ export function Bullet({ children }: { children: ReactNode }) {
 
 /* ---------- Product / business unit card with the teal fill effect ---------- */
 export function ServiceCard({ item, href }: { item: CardItem; href: Href }) {
-  const fill = useState(() => new Animated.Value(0))[0];
+  const [fill] = useState(() => new Animated.Value(0));
   const [active, setActive] = useState(false);
   const animate = (to: number) => {
     setActive(to === 1);
-    Animated.timing(fill, { toValue: to, duration: 350, useNativeDriver: false }).start();
+    Animated.timing(fill, { toValue: to, duration: 400, useNativeDriver: false }).start();
   };
   const height = fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
   const btnPad = fill.interpolate({ inputRange: [0, 1], outputRange: [0, 45] });
@@ -179,6 +206,8 @@ export function ServiceCard({ item, href }: { item: CardItem; href: Href }) {
       style={styles.serviceItem}
       onPressIn={() => animate(1)}
       onPressOut={() => animate(0)}
+      onHoverIn={() => animate(1)}
+      onHoverOut={() => animate(0)}
       onPress={() => router.push(href)}
       accessibilityRole="link"
       accessibilityLabel={item.title}
@@ -186,7 +215,7 @@ export function ServiceCard({ item, href }: { item: CardItem; href: Href }) {
       <View style={styles.serviceInner}>
         <Animated.View style={[styles.serviceFill, { height }]} />
         <View style={styles.serviceImg}>
-          <AutoImage source={item.image} />
+          <Image source={item.image} style={styles.serviceImgPic} contentFit="contain" transition={250} accessibilityLabel={item.title} />
         </View>
         <View style={styles.serviceText}>
           <Text style={[type.h5, styles.upper, { marginBottom: 8 }, active && { color: colors.white }]}>
@@ -205,28 +234,31 @@ export function ServiceCard({ item, href }: { item: CardItem; href: Href }) {
   );
 }
 
+// Website grid: col-lg-3 (4 per row) for products, col-lg-4 (3 per row) for business units, col-md-6 on tablets
 export function ServiceGrid({
   title,
   items,
   base,
+  lgCols = 4,
 }: {
   title?: string;
   items: CardItem[];
   base: '/products' | '/business-units';
+  lgCols?: number;
 }) {
-  const { width } = useWindowDimensions();
-  const cols = width >= 700 ? 2 : 1;
+  const { isLg, isMd } = useLayout();
+  const cols = isLg ? lgCols : isMd ? 2 : 1;
   return (
-    <View style={[styles.section, { paddingTop: title ? space.section : 0 }]}>
+    <Container style={{ paddingTop: title ? space.section : 0, paddingBottom: space.section }}>
       {title ? <SectionTitle>{title}</SectionTitle> : null}
-      <View style={styles.grid}>
-        {items.map((item) => (
-          <View key={item.slug} style={{ width: cols === 2 ? '48.5%' : '100%' }}>
-            <ServiceCard item={item} href={`${base}/${item.slug}` as Href} />
-          </View>
-        ))}
-      </View>
-    </View>
+      <Grid
+        items={items}
+        cols={cols}
+        gap={24}
+        rowGap={0}
+        render={(item) => <ServiceCard item={item} href={`${base}/${item.slug}` as Href} />}
+      />
+    </Container>
   );
 }
 
@@ -236,7 +268,7 @@ export function DarkSection({ children, style }: { children: ReactNode; style?: 
     <View style={[styles.dark, style]}>
       <Image source={images.darkSectionBg} style={StyleSheet.absoluteFill} contentFit="cover" />
       <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]} />
-      <View style={{ paddingTop: 48 }}>{children}</View>
+      <Container style={{ paddingTop: 48 }}>{children}</Container>
     </View>
   );
 }
@@ -245,47 +277,61 @@ export function PortfolioPresence({ title = 'Product Portfolio Presence' }: { ti
   return (
     <DarkSection style={{ marginVertical: 64 }}>
       {title ? <SectionTitle light>{title}</SectionTitle> : null}
-      <AutoImage source={images.presence} />
+      <AutoImage
+        source={images.presence}
+        accessibilityLabel="Trafo Link product portfolio across renewable, power generation, transmission and distribution"
+      />
     </DarkSection>
   );
 }
 
 /* ---------- Applications grid (teal icon boxes) ---------- */
 export function Applications() {
+  const { isLg } = useLayout();
+  const perRow = isLg ? 4 : 2;
   const rows: (typeof applications)[] = [];
-  for (let i = 0; i < applications.length; i += 2) rows.push(applications.slice(i, i + 2));
+  for (let i = 0; i < applications.length; i += perRow) rows.push(applications.slice(i, i + perRow));
   return (
-    <View style={styles.section}>
+    <Container style={{ paddingTop: space.section }}>
       <SectionTitle>Applications</SectionTitle>
       {rows.map((row, r) => (
         <View key={r} style={[styles.featureRow, r > 0 && { marginTop: 48 }]}>
           {row.map((a) => (
-            <ApplicationItem key={a.title} title={a.title} image={a.image} />
+            <ApplicationItem key={a.title} title={a.title} image={a.image} big={isLg} />
           ))}
         </View>
       ))}
-    </View>
+    </Container>
   );
 }
 
-function ApplicationItem({ title, image }: { title: string; image: number }) {
-  const shift = useState(() => new Animated.Value(0))[0];
+function ApplicationItem({ title, image, big }: { title: string; image: number; big: boolean }) {
+  const [shift] = useState(() => new Animated.Value(0));
   const to = (v: number) => Animated.timing(shift, { toValue: v, duration: 400, useNativeDriver: true }).start();
   return (
-    <Pressable style={styles.appItem} onPressIn={() => to(36)} onPressOut={() => to(0)}>
+    <Pressable
+      style={styles.appItem}
+      onPressIn={() => to(36)}
+      onPressOut={() => to(0)}
+      onHoverIn={() => to(48)}
+      onHoverOut={() => to(0)}
+    >
       <Animated.View style={[styles.appIcon, { transform: [{ translateX: shift }] }]}>
-        <Image source={image} style={{ width: 75, height: 75 }} contentFit="contain" />
+        <Image source={image} style={{ width: 75, height: 75 }} contentFit="contain" accessibilityLabel={title} />
       </Animated.View>
-      <Text style={[type.h5, styles.upper, styles.appTitle]}>{title}</Text>
+      <Text style={[type.h5, styles.upper, styles.appTitle, big && { paddingHorizontal: 32, paddingBottom: 40, fontSize: 18 }]}>
+        {title}
+      </Text>
     </Pressable>
   );
 }
 
 /* ---------- Our Clients logo marquee ---------- */
 export function ClientMarquee({ logos }: { logos: number[] }) {
-  const { width } = useWindowDimensions();
-  const slideW = (width - 24) / (width >= 700 ? 3 : 2);
-  const x = useState(() => new Animated.Value(0))[0];
+  const { container, isLg, isMd } = useLayout();
+  const perView = isLg ? 5 : isMd ? 3 : 2;
+  const slideW = (container - 24) / perView;
+  const [x] = useState(() => new Animated.Value(0));
   const total = slideW * logos.length;
 
   useEffect(() => {
@@ -298,24 +344,23 @@ export function ClientMarquee({ logos }: { logos: number[] }) {
   }, [x, total, logos.length]);
 
   return (
-    <View style={[styles.section, { paddingBottom: 64 }]}>
+    <Container style={{ paddingTop: space.section, paddingBottom: 64 }}>
       <SectionTitle>Our Clients</SectionTitle>
       <View style={styles.marquee}>
         <Animated.View style={{ flexDirection: 'row', transform: [{ translateX: x }] }}>
           {[...logos, ...logos].map((src, i) => (
             <View key={i} style={[styles.marqueeSlide, { width: slideW }]}>
-              <Image source={src} style={styles.marqueeLogo} contentFit="contain" />
+              <Image source={src} style={[styles.marqueeLogo, isLg && { height: 90 }]} contentFit="contain" accessibilityLabel="Client logo" />
             </View>
           ))}
         </Animated.View>
       </View>
-    </View>
+    </Container>
   );
 }
 
 const styles = StyleSheet.create({
-  sectionTitle: { textAlign: 'center', marginBottom: 48, paddingHorizontal: 12 },
-  section: { paddingTop: space.section, paddingHorizontal: 12 },
+  sectionTitle: { textAlign: 'center', marginBottom: 48, paddingHorizontal: 12, maxWidth: 640, alignSelf: 'center' },
   upper: { textTransform: 'uppercase' },
 
   arrow: {
@@ -331,15 +376,17 @@ const styles = StyleSheet.create({
   },
   arrowText: { color: colors.white, fontSize: 16 },
 
-  hlWrap: { paddingHorizontal: 12, marginVertical: 48 },
   hlCard: {
     backgroundColor: colors.white,
     padding: 24,
     borderRadius: 6,
     boxShadow: '0 2px 4px rgba(0,0,0,0.075)',
   },
+  hlRow: { flexDirection: 'row', alignItems: 'center' },
+  hlCol: { flex: 1, marginBottom: 0 },
   hlCenter: { alignItems: 'center', marginBottom: 24 },
   hlDivider: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: '#ddd', paddingVertical: 24 },
+  hlDividerV: { borderLeftWidth: 1, borderRightWidth: 1, borderColor: '#ddd', paddingVertical: 8 },
   circle: {
     width: 180,
     height: 180,
@@ -357,6 +404,7 @@ const styles = StyleSheet.create({
   featureLabel: { fontFamily: fonts.bodySemi, fontSize: 18, lineHeight: 26, color: colors.navy, marginBottom: 4 },
   featureText: { fontFamily: fonts.body, fontSize: 18, lineHeight: 26, color: colors.muted },
 
+  aboutRow: { flexDirection: 'row', gap: 48, alignItems: 'flex-start' },
   aboutImg: { paddingLeft: 45, marginTop: 45 },
   frame: {
     position: 'absolute',
@@ -371,9 +419,9 @@ const styles = StyleSheet.create({
   bulletRow: { flexDirection: 'row', paddingLeft: 12, marginBottom: 4 },
   bulletDot: { width: 20 },
 
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', paddingBottom: space.section },
-  serviceItem: { marginTop: 45 },
+  serviceItem: { marginTop: 45, flex: 1 },
   serviceInner: {
+    flex: 1,
     marginTop: 45,
     backgroundColor: colors.white,
     paddingBottom: 48,
@@ -381,7 +429,9 @@ const styles = StyleSheet.create({
   },
   serviceFill: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: colors.primary },
   serviceImg: { marginTop: -45, paddingLeft: 45 },
-  serviceText: { paddingHorizontal: 40, paddingTop: 24 },
+  // same picture box on every card so the titles line up
+  serviceImgPic: { width: '100%', aspectRatio: 1.35 },
+  serviceText: { flex: 1, paddingHorizontal: 32, paddingTop: 24 },
   readMore: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -391,7 +441,7 @@ const styles = StyleSheet.create({
   },
   readMoreText: { fontFamily: fonts.bodySemi, fontSize: 16, color: '#000', textTransform: 'uppercase' },
 
-  dark: { paddingVertical: 48, paddingHorizontal: 12 },
+  dark: { paddingVertical: 48 },
 
   featureRow: { flexDirection: 'row', boxShadow: '0 0 45px rgba(0,0,0,0.08)', backgroundColor: colors.white },
   appItem: { flex: 1, borderWidth: 1, borderColor: 'rgba(0,0,0,0.03)' },
