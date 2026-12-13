@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saheriqbaldev-prog.github.io/trafolink/sitemap.xml
